@@ -7,6 +7,8 @@ Un architetto con occhiali tondi e capelli bianchi deve leggere il regolamento, 
 **Gioca:** https://1100mc.github.io/Archistar/ (su computer con la tastiera; su telefono e tablet compaiono i comandi touch)
 
 
+**Come app su telefono:** apri il link e tocca «📲 Installa come app». Su iPhone: Safari → Condividi → Aggiungi alla schermata Home. Su Android: Chrome → ⋮ → Installa app. Il gioco parte poi a schermo intero dall'icona.
+
 ## Comandi
 
 | Tasto | Azione |
