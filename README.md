@@ -4,7 +4,7 @@ Gioco 2D umoristico, visto dall'alto, ambientato nel laboratorio di modellistica
 
 Un architetto con occhiali tondi e capelli bianchi deve leggere il regolamento, comprare i DPI, ottenere le abilitazioni (falegnameria, lasercutter, Zünd, stampa 3D) e realizzare il modello, sotto gli occhi del Responsabile di laboratorio. Finite le missioni, l'Accademia diventa un open world con commesse da realizzare (Taj Mahal, KKL Lucerna).
 
-**Gioca:** https://1100mc.github.io/archistar/ (su computer con la tastiera; su telefono e tablet compaiono i comandi touch)
+**Gioca:** https://1100mc.github.io/Archistar/ (su computer con la tastiera; su telefono e tablet compaiono i comandi touch)
 
 
 ## Comandi
