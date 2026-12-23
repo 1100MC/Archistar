@@ -3,9 +3,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000">
 <title>L'Archistar in Laboratorio</title>
-<script>if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches&&!/[?&]desktop/.test(location.search))location.replace('mobile.html');</script>
+<script>var TOUCH=/[?&]touch/.test(location.search)||(!/[?&]desktop/.test(location.search)&&(matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(hover:hover)').matches)));if(TOUCH)document.documentElement.classList.add('touch');</script>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#111;color:#ddd;font-family:system-ui,-apple-system,sans-serif}
@@ -13,6 +17,39 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 canvas{display:block;width:min(100vw,calc((100vh - 44px)*16/9));height:auto;aspect-ratio:16/9;background:#000;outline:none}
 .help{font-size:13px;color:#9a9a9a;text-align:center;padding:0 10px;line-height:1.5}
 .help b{color:#ffd200;font-weight:600}
+
+/* ===== comandi touch: solo su telefono e tablet ===== */
+.glass,#rot{display:none!important}
+html.touch,html.touch body{overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#000}
+html.touch body{gap:0}
+html.touch canvas{width:min(100vw,100vh*16/9)!important;height:min(100vh,100vw*9/16)!important}
+@supports (height:100dvh){html.touch canvas{width:min(100vw,100dvh*16/9)!important;height:min(100dvh,100vw*9/16)!important}}
+html.touch .help{display:none}
+html.touch .glass{display:flex!important}
+.glass{position:fixed;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);z-index:10}
+#dpad{left:calc(18px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;display:block}
+html.touch #dpad{display:block!important}
+#dpad .arm{position:absolute;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.22);border-radius:9px;transition:background .06s}
+#dpad .arm.on{background:rgba(255,210,0,.4)}
+#dpad .u{left:52px;top:12px;width:46px;height:46px}#dpad .d{left:52px;bottom:12px;width:46px;height:46px}
+#dpad .l{left:12px;top:52px;width:46px;height:46px}#dpad .r{right:12px;top:52px;width:46px;height:46px}
+#dpad .arm::after{content:'';position:absolute;left:50%;top:50%;border:7px solid transparent;transform:translate(-50%,-50%)}
+#dpad .u::after{border-bottom-color:rgba(255,255,255,.6);margin-top:-3px}#dpad .d::after{border-top-color:rgba(255,255,255,.6);margin-top:3px}
+#dpad .l::after{border-right-color:rgba(255,255,255,.6);margin-left:-3px}#dpad .r::after{border-left-color:rgba(255,255,255,.6);margin-left:3px}
+.btn{border-radius:50%;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font:700 26px/1 'Bungee',Impact,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6);transition:transform .06s,background .06s}
+.btn.on{background:rgba(255,210,0,.35);transform:scale(.93)}
+#bA{right:calc(22px + env(safe-area-inset-right));bottom:calc(52px + env(safe-area-inset-bottom));width:76px;height:76px}
+#bQ{right:calc(110px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;font-size:21px}
+.pill{border-radius:16px;height:30px;padding:0 12px;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font:600 12px system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pill.on{background:rgba(255,210,0,.35)}
+#bS{right:calc(22px + env(safe-area-inset-right));bottom:calc(142px + env(safe-area-inset-bottom))}
+#bM{right:calc(22px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:34px;padding:0}
+#bF{left:calc(18px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));width:34px;padding:0}
+#rot{position:fixed;inset:0;z-index:20;background:#111;color:#eee;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:600 17px system-ui,sans-serif;text-align:center;padding:24px}
+#rot .ph{width:46px;height:80px;border:4px solid #ffd200;border-radius:9px;animation:rot 1.8s ease-in-out infinite}
+@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){html.touch #rot{display:flex!important}}
 </style>
 </head>
 <body>
@@ -358,7 +395,7 @@ function newGame(){
   [[200,-1],[800,-1],[1500,-1],[100,1],[700,1],[1400,1]].forEach(([x,d])=>{const v=140+Math.random()*100;G.cars.push({x,y:d<0?2.4*T:4.4*T,dir:d,lane:d,v,vmax:v,col:pick(cols)});});
   for(let f=0;f<3;f++){buildWalk(f);buildMapCanvas(f);spawnCoins(f,[0,28,0][f]);}
   big((EN?'MISSION 1':'MISSIONE 1'),(EN?'Money for PPE':'Soldi per i DPI'),3.2);
-  msg((EN?"You're in the model-making studio (1st floor) and you stay here. First read the rules on the notice board, then collect the coins scattered around the lab and buy mask, glasses and ear defenders in the Supervisor's office. Licences are free; material is lying around. Hold SPACE for missions.":"Sei nell'atelier della modellistica (1° piano) e qui resti. Prima leggi il regolamento sulla bacheca, poi raccogli le monete sparse in laboratorio e compra maschera, occhiali e cuffie nell'ufficio del Responsabile. Le abilitazioni sono gratuite, il materiale si trova in giro. Tieni premuto SPAZIO per le missioni."),10);
+  msg((EN?"You're in the model-making studio (1st floor) and you stay here. First read the rules on the notice board, then collect the coins scattered around the lab and buy mask, glasses and ear defenders in the Supervisor's office. Licences are free; material is lying around. "+(TOUCH?"Hold ☰ Missions to see the missions.":"Hold SPACE for missions.")+"":"Sei nell'atelier della modellistica (1° piano) e qui resti. Prima leggi il regolamento sulla bacheca, poi raccogli le monete sparse in laboratorio e compra maschera, occhiali e cuffie nell'ufficio del Responsabile. Le abilitazioni sono gratuite, il materiale si trova in giro. "+(TOUCH?"Tieni premuto ☰ Missioni per vedere le missioni.":"Tieni premuto SPAZIO per le missioni.")+""),10);
 }
 function spawnCoins(f,n){const F=G.F[f];let tries=0;const reach=bfs(f,Math.floor(SPAWN[f].S[0]),Math.floor(SPAWN[f].S[1]));
   while(F.coins.length<n&&tries<4000){tries++;const x=Math.floor(Math.random()*W),y=Math.floor(Math.random()*H);const c=F.map[y][x];
@@ -1472,7 +1509,7 @@ function drawBig(cx){if(G.bigT<=0)return;ctx.save();ctx.globalAlpha=clamp(G.bigT
 function drawHUD(){
   if(resp().mode==='chase'&&G.f===1){ctx.fillStyle=Math.floor(G.t*4)%2?'rgba(255,40,40,.12)':'rgba(40,90,255,.12)';ctx.fillRect(0,0,VW,VH);}
   drawTopHud(false);
-  ctx.textAlign='right';ctx.font='bold 11px '+FS;ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText((EN?'hold SPACE: missions':'tieni SPAZIO: missioni'),VW-14,22);
+  ctx.textAlign='right';ctx.font='bold 11px '+FS;ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText((TOUCH?(EN?'hold ☰: missions':'tieni ☰: missioni'):(EN?'hold SPACE: missions':'tieni SPAZIO: missioni')),VW-14,22);
   const inv=[G.coffee&&(EN?'Coffee':'Caffè'),G.q.model&&!G.q.delivered&&(EN?'Eiffel Tower':'Tour Eiffel'),G.q.gesso&&!G.q.delivered&&(EN?'MDF base':'Basamento in MDF')].filter(Boolean);if(inv.length)outText((EN?'HOLDING: ':'IN MANO: ')+inv.join(' + '),VW-14,42,'bold 12px '+FS,'#fff','#000',4);
   drawPager(VH-62);
   if(G.target&&G.state==='play'){const t=promptFor(G.target);if(t){ctx.font='bold 15px '+FS;ctx.textAlign='center';const w=ctx.measureText(t).width+28;
@@ -1547,7 +1584,7 @@ function drawPause(){const [x,y]=panel(840,490);ctx.textAlign='left';ctx.textBas
   ctx.font='12px '+FS;ctx.fillStyle='#9a9a9a';
   [(EN?"Open world: A near people to chat · coins and material lying around the lab · rules can be broken, at your own risk.":"Open world: A vicino alle persone per chiacchierare · monete e materiale in giro per il laboratorio · le regole si possono infrangere, a tuo rischio."),
    (EN?"Rules: woodshop and Paint Room doors closed · no running · book your table · silence in the 1st floor studio · plaster only on the ground floor. Three warnings or one serious offence = one minute of suspension in the studio. Full rules: notice board below the Laser Room.":"Regole: porte di falegnameria e Sala Pittura chiuse · niente corse · tavolo prenotato · silenzio nell'atelier del 1° piano · gesso solo al piano terra. Tre richiami o un'infrazione grave = un minuto di sospensione in atelier. Regolamento completo: bacheca sotto la Sala Laser.")].forEach((l,i)=>wrap(l,780).forEach((ll,j)=>ctx.fillText(ll,x+30,y+392+i*36+j*15)));
-  outText((EN?'RELEASE SPACE TO GO BACK TO THE GAME':'RILASCIA SPAZIO PER TORNARE AL GIOCO'),VW/2-160,y+474,`13px ${FB}`,'#ffd200','#000',4);}
+  outText((TOUCH?(EN?'RELEASE ☰ TO GO BACK TO THE GAME':'RILASCIA ☰ PER TORNARE AL GIOCO'):(EN?'RELEASE SPACE TO GO BACK TO THE GAME':'RILASCIA SPAZIO PER TORNARE AL GIOCO')),VW/2-160,y+474,`13px ${FB}`,'#ffd200','#000',4);}
 function drawMenu(){const m=G.menu,[x,y]=panel(640,400);ctx.textAlign='left';ctx.textBaseline='alphabetic';
   fillRR(x+20,y+20,600,40,6,'#1f3a55');outText('FABMANAGER',x+36,y+48,`18px ${FB}`,'#7cc8ff','#000',4);ctx.font='12px '+FS;ctx.fillStyle='#cfe0ff';ctx.textAlign='right';ctx.fillText(G.mat+' CHF',x+604,y+46);ctx.textAlign='left';
   if(m.page==='tables'){drawTables(x,y);return;}
@@ -1585,7 +1622,7 @@ function drawTitle(){ctx.fillStyle='rgba(8,10,14,.78)';ctx.fillRect(0,0,VW,VH);c
   ctx.font='italic 16px '+FS;ctx.fillStyle='#ddd';ctx.fillText((EN?"Model-making lab. Six missions, free licences, one rulebook.":"Modellistica. Sei missioni, abilitazioni gratuite, un regolamento."),VW/2,180);
   ctx.save();ctx.translate(VW/2,250);ctx.scale(3,3);drawPerson(0,0,G.t*0.8,{body:'#141414',hair:'#f3f3f3',skin:'#e8b48c',bald:true,glasses:true},G.t*60);ctx.restore();
   ctx.font='15px '+FS;ctx.fillStyle='#cfcfcf';
-  [(EN?'Arrows: move  ·  A: action / confirm  ·  Q: back, hold to run  ·  hold SPACE: missions':'Frecce: muoviti  ·  A: azione / conferma  ·  Q: indietro, tieni premuto per correre  ·  tieni SPAZIO: missioni'),
+  [(TOUCH?(EN?'Cross: move  ·  A: action / confirm  ·  Q: back, hold to run  ·  hold ☰: missions':'Croce: muoviti  ·  A: azione / conferma  ·  Q: indietro, tieni premuto per correre  ·  tieni ☰: missioni'):(EN?'Arrows: move  ·  A: action / confirm  ·  Q: back, hold to run  ·  hold SPACE: missions':'Frecce: muoviti  ·  A: azione / conferma  ·  Q: indietro, tieni premuto per correre  ·  tieni SPAZIO: missioni')),
    (EN?'At the machines: choose the function with the arrows, A to focus, Q to go back.':'Alle macchine: scegli la funzione con le frecce, A per il focus, Q per tornare indietro.'),
    (EN?'Read the rules, collect coins, buy the PPE, earn the (free) licences, pick up the material lying around and build the model…':'Leggi il regolamento, raccogli monete, compra i DPI, ottieni le abilitazioni (gratis), raccogli il materiale in giro e realizza il modello…'),
    (EN?'…and if you break the rules in front of the Supervisor: one minute of suspension in the studio.':'…e se infrangi il regolamento sotto gli occhi del Responsabile: un minuto di sospensione in atelier.')].forEach((l,i)=>ctx.fillText(l,VW/2,334+i*22));
@@ -1633,7 +1670,7 @@ newGame();G.state='title';G.msgT=0;requestAnimationFrame(frame);
       ctx.fillStyle=on?'rgba(255,210,0,.18)':'rgba(0,0,0,.35)';ctx.fillRect(x,y,260,150);ctx.strokeStyle=on?'#ffd200':'#555';ctx.lineWidth=on?4:2;ctx.strokeRect(x,y,260,150);
       flag(x+100,y+22,o);ot(o.t,x+130,y+92,`24px ${FB}`,on?'#ffd200':'#ddd');ctx.font='13px '+FS;ctx.fillStyle='#bbb';ctx.fillText(o.s,x+130,y+126);
       if(on){ctx.fillStyle='#ffd200';ctx.font=`20px ${FB}`;ctx.fillText('▼',x+130,y-16+Math.sin(t*5)*4);}});
-    ctx.font='14px '+FS;ctx.fillStyle='#9a9a9a';ctx.fillText('← →  scegli / choose   ·   A  conferma / confirm',480,450);
+    ctx.font='14px '+FS;ctx.fillStyle='#9a9a9a';ctx.fillText(TOUCH?'tocca una bandiera / tap a flag':'← →  scegli / choose   ·   A  conferma / confirm',480,450);
     requestAnimationFrame(draw);}
   function start(k){if(started)return;started=true;removeEventListener('keydown',kd);cv.removeEventListener('mousedown',md);
     const en=k==='en';document.documentElement.lang=k;
@@ -1646,6 +1683,43 @@ newGame();G.state='title';G.msgT=0;requestAnimationFrame(frame);
     for(let i=0;i<2;i++){const bx=200+i*300;if(x>=bx&&x<=bx+260&&y>=240&&y<=390){sel=i;start(opts[i].k);}}cv.focus();}
   addEventListener('keydown',kd);cv.addEventListener('mousedown',md);addEventListener('load',()=>cv.focus());requestAnimationFrame(draw);
   window.startGame=start;/*AUTOSTART*/
+})();
+</script>
+
+<div id="dpad" class="glass"><div class="arm u"></div><div class="arm d"></div><div class="arm l"></div><div class="arm r"></div></div>
+<div id="bA" class="glass btn">A</div>
+<div id="bQ" class="glass btn">Q</div>
+<div id="bS" class="glass pill">☰ <span id="bSt">&nbsp;Missioni</span></div>
+<div id="bM" class="glass pill">♪</div>
+<div id="bF" class="glass pill">⤢</div>
+<div id="rot"><div class="ph"></div><div id="rotT">Gira il telefono in orizzontale<br><span style="font-weight:400;font-size:14px;color:#aaa">Rotate your phone to landscape</span></div></div>
+<script>
+/* ===== comandi touch: inviano al gioco gli stessi tasti della tastiera ===== */
+(function(){if(!TOUCH)return;
+  const send=(type,key)=>dispatchEvent(new KeyboardEvent(type,{key,bubbles:true}));
+  const down=new Set();const press=k=>{if(!down.has(k)){down.add(k);send('keydown',k);}};const release=k=>{if(down.has(k)){down.delete(k);send('keyup',k);}};
+  function wake(){try{if(window.initAudio)initAudio();}catch(e){}}
+  function goFull(){const d=document.documentElement;try{const p=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}
+    try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
+  let first=true;addEventListener('pointerdown',()=>{if(first){first=false;goFull();}wake();},{capture:true});
+  // croce direzionale (8 direzioni, multi-touch)
+  const pad=document.getElementById('dpad'),arms={ArrowUp:pad.querySelector('.u'),ArrowDown:pad.querySelector('.d'),ArrowLeft:pad.querySelector('.l'),ArrowRight:pad.querySelector('.r')};let padId=null;
+  function padAt(e){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dist=Math.hypot(dx,dy),want=new Set();
+    if(dist>14){const a=Math.atan2(dy,dx)*180/Math.PI;if(a>-67.5&&a<67.5)want.add('ArrowRight');if(a>112.5||a<-112.5)want.add('ArrowLeft');if(a>22.5&&a<157.5)want.add('ArrowDown');if(a<-22.5&&a>-157.5)want.add('ArrowUp');}
+    for(const k in arms){if(want.has(k))press(k);else release(k);arms[k].classList.toggle('on',want.has(k));}}
+  function padEnd(){padId=null;for(const k in arms){release(k);arms[k].classList.remove('on');}}
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();padId=e.pointerId;try{pad.setPointerCapture(e.pointerId);}catch(_){}padAt(e);});
+  pad.addEventListener('pointermove',e=>{if(e.pointerId===padId)padAt(e);});
+  pad.addEventListener('pointerup',e=>{if(e.pointerId===padId)padEnd();});pad.addEventListener('pointercancel',padEnd);pad.addEventListener('lostpointercapture',padEnd);
+  // pulsanti
+  function hold(id,key){const b=document.getElementById(id);const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}b.classList.add('on');press(key);if(navigator.vibrate)navigator.vibrate(8);};
+    const off=()=>{b.classList.remove('on');release(key);};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);}
+  hold('bA','a');hold('bQ','q');hold('bS',' ');hold('bM','m');
+  document.getElementById('bF').addEventListener('pointerdown',e=>{e.preventDefault();if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}else goFull();});
+  addEventListener('blur',()=>{for(const k of [...down])release(k);padEnd();});
+  addEventListener('contextmenu',e=>e.preventDefault());
+  // testi in base alla lingua scelta
+  const _start=()=>{if(document.documentElement.lang==='en'){document.getElementById('bSt').innerHTML='&nbsp;Missions';}};new MutationObserver(_start).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
