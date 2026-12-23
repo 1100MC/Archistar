@@ -9,6 +9,8 @@ Un architetto con occhiali tondi e capelli bianchi deve leggere il regolamento, 
 
 **Come app su telefono:** apri il link e tocca «📲 Installa come app». Su iPhone: Safari → Condividi → Aggiungi alla schermata Home. Su Android: Chrome → ⋮ → Installa app. Il gioco parte poi a schermo intero dall'icona.
 
+**Condividi:** https://1100mc.github.io/Archistar/condividi.html (pulsante con il link da incollare, QR, immagini)
+
 ## Comandi
 
 | Tasto | Azione |
