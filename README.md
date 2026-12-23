@@ -21,3 +21,7 @@ Serve una tastiera: il gioco non funziona sul telefono. All'avvio si sceglie la 
 ## Tecnica
 
 Un unico file `index.html` (HTML5 canvas e JavaScript, senza dipendenze). Si apre anche in locale con un doppio clic.
+
+## Licenza
+
+© 2026 Michele Cutolo. Distribuito con licenza [Creative Commons Attribuzione - Non commerciale 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.it) (CC BY-NC 4.0): si può condividere e modificare citando l'autore, ma non per scopi commerciali. Dettagli nel file `LICENSE`.
