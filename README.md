@@ -1,0 +1,23 @@
+# L'Archistar in Laboratorio
+
+Gioco 2D umoristico, visto dall'alto, ambientato nel laboratorio di modellistica dell'Accademia di architettura di Mendrisio (Palazzo Canavée).
+
+Un architetto con occhiali tondi e capelli bianchi deve leggere il regolamento, comprare i DPI, ottenere le abilitazioni (falegnameria, lasercutter, Zünd, stampa 3D) e realizzare il modello, sotto gli occhi del Responsabile di laboratorio. Finite le missioni, l'Accademia diventa un open world con commesse da realizzare (Taj Mahal, KKL Lucerna).
+
+**Gioca:** https://1100mc.github.io/archistar/
+
+## Comandi
+
+| Tasto | Azione |
+| --- | --- |
+| Frecce | muoversi, scegliere |
+| A | azione / conferma |
+| Q | indietro (tenuto premuto: correre) |
+| Spazio (tenuto premuto) | missioni |
+| M | musica on/off |
+
+Serve una tastiera: il gioco non funziona sul telefono. All'avvio si sceglie la lingua (italiano o inglese). La partita si salva da sola nel browser.
+
+## Tecnica
+
+Un unico file `index.html` (HTML5 canvas e JavaScript, senza dipendenze). Si apre anche in locale con un doppio clic.
